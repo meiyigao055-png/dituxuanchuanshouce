@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>葫芦福地｜宣传手册</title>
+  <meta name="description" content="扫码查看《葫芦福地》宣传手册（地图导览）。支持全屏查看与下载。" />
+  <meta name="theme-color" content="#0f766e" />
+  <meta property="og:title" content="葫芦福地｜宣传手册" />
+  <meta property="og:description" content="扫码查看《葫芦福地》宣传手册（地图导览）。支持全屏查看与下载。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/brochure.jpg" />
+
+  <style>
+    :root{
+      --bg:#0b1220;
+      --card:#0f1a2e;
+      --text:#e8eefc;
+      --muted:#a9b5d1;
+      --brand:#14b8a6;
+      --brand2:#0f766e;
+      --shadow: 0 18px 50px rgba(0,0,0,.35);
+      --radius: 18px;
+    }
+    @media (prefers-color-scheme: light){
+      :root{
+        --bg:#f6f8fc;
+        --card:#ffffff;
+        --text:#0a1020;
+        --muted:#44506a;
+        --shadow: 0 18px 50px rgba(16,24,40,.12);
+      }
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, "PingFang SC","Microsoft YaHei", Arial, sans-serif;
+      background: radial-gradient(1200px 600px at 20% 0%, rgba(20,184,166,.18), transparent 55%),
+                  radial-gradient(1000px 500px at 100% 30%, rgba(99,102,241,.14), transparent 60%),
+                  var(--bg);
+      color:var(--text);
+      line-height:1.5;
+    }
+    a{color:inherit}
+    .wrap{
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 28px 18px 48px;
+    }
+    header{
+      display:flex;
+      gap:16px;
+      align-items:flex-start;
+      justify-content:space-between;
+      flex-wrap:wrap;
+      margin-bottom: 16px;
+    }
+    .brand{
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+      min-width: 260px;
+    }
+    .brand h1{
+      margin:0;
+      font-size: clamp(20px, 2.4vw, 30px);
+      letter-spacing:.5px;
+    }
+    .brand p{
+      margin:0;
+      color:var(--muted);
+      font-size: 14px;
+    }
+    .actions{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+      justify-content:flex-end;
+    }
+    .btn{
+      appearance:none;
+      border:1px solid rgba(255,255,255,.18);
+      background: rgba(255,255,255,.06);
+      color:var(--text);
+      padding: 10px 12px;
+      border-radius: 999px;
+      cursor:pointer;
+      font-size:14px;
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      transition: transform .08s ease, background .18s ease, border-color .18s ease;
+      user-select:none;
+    }
+    @media (prefers-color-scheme: light){
+      .btn{
+        border-color: rgba(15,23,42,.14);
+        background: rgba(15,23,42,.04);
+      }
+    }
+    .btn:hover{transform: translateY(-1px); border-color: rgba(20,184,166,.55); background: rgba(20,184,166,.10);}
+    .btn.primary{
+      border-color: rgba(20,184,166,.75);
+      background: linear-gradient(180deg, rgba(20,184,166,.22), rgba(15,118,110,.12));
+    }
+    .btn.primary:hover{background: linear-gradient(180deg, rgba(20,184,166,.30), rgba(15,118,110,.16));}
+    .card{
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    @media (prefers-color-scheme: light){
+      .card{background: var(--card); border-color: rgba(15,23,42,.10);}
+    }
+    .viewer{
+      position:relative;
+      padding: 14px;
+      background: linear-gradient(180deg, rgba(255,255,255,.03), transparent);
+    }
+    .hint{
+      color:var(--muted);
+      font-size: 13px;
+      padding: 0 14px 14px;
+    }
+    .img{
+      width:100%;
+      height:auto;
+      display:block;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,.12);
+      cursor: zoom-in;
+      background: rgba(0,0,0,.08);
+    }
+    @media (prefers-color-scheme: light){
+      .img{border-color: rgba(15,23,42,.12); background: rgba(15,23,42,.03);}
+    }
+    footer{
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 12px;
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+    .tag{
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+      padding: 7px 10px;
+      border-radius: 999px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.04);
+    }
+    @media (prefers-color-scheme: light){
+      .tag{border-color: rgba(15,23,42,.10); background: rgba(15,23,42,.03);}
+    }
+
+    /* Modal */
+    .modal{
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.72);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding: 18px;
+      z-index: 999;
+    }
+    .modal.open{display:flex;}
+    .modal .panel{
+      width: min(1200px, 100%);
+      height: min(92vh, 900px);
+      background: rgba(10,15,25,.85);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 16px;
+      overflow:hidden;
+      box-shadow: 0 30px 80px rgba(0,0,0,.45);
+      display:flex;
+      flex-direction:column;
+      backdrop-filter: blur(10px);
+    }
+    .modal .bar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      padding: 10px 12px;
+      border-bottom: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
+    }
+    .modal .bar .title{
+      font-size: 13px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow:hidden;
+      text-overflow: ellipsis;
+    }
+    .modal .bar .bar-actions{display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end;}
+    .modal .content{
+      flex:1;
+      overflow:auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 12px;
+    }
+    .modal .content img{
+      width: 100%;
+      height: auto;
+      display:block;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.10);
+    }
+    .kbd{
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      border: 1px solid rgba(255,255,255,.18);
+      background: rgba(255,255,255,.06);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <h1>葫芦福地｜宣传手册</h1>
+        <p>扫码进入本页即可查看整张导览图。支持全屏查看与一键下载（图片/PDF）。</p>
+      </div>
+      <div class="actions">
+        <button class="btn primary" id="openFull">全屏查看</button>
+        <a class="btn" href="assets/brochure.jpg" target="_blank" rel="noopener">打开原图</a>
+        <a class="btn" href="assets/brochure.pdf" download>下载PDF</a>
+        <a class="btn" href="assets/brochure.jpg" download>保存图片</a>
+      </div>
+    </header>
+
+    <div class="card">
+      <div class="viewer">
+        <picture>
+          <source srcset="assets/brochure.webp" type="image/webp">
+          <img class="img" id="thumb" src="assets/brochure.jpg" alt="葫芦福地 宣传手册（地图导览）" loading="eager">
+        </picture>
+      </div>
+      <div class="hint">
+        提示：手机上可双指缩放；点击图片或“全屏查看”可进入大图模式。若用于微信群/朋友圈分享，建议使用“下载PDF”以获得更清晰的阅读体验。
+      </div>
+    </div>
+
+    <footer>
+      <div class="tag">建议尺寸：横版 A4｜适配手机与电脑</div>
+      <div class="tag">按 <span class="kbd">Esc</span> 退出全屏</div>
+    </footer>
+  </div>
+
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="panel" role="dialog" aria-modal="true" aria-label="全屏查看宣传手册">
+      <div class="bar">
+        <div class="title">全屏查看｜向下滑动可继续浏览；手机可双指缩放。</div>
+        <div class="bar-actions">
+          <a class="btn" href="assets/brochure.pdf" download>下载PDF</a>
+          <a class="btn" href="assets/brochure.jpg" target="_blank" rel="noopener">原图</a>
+          <button class="btn primary" id="closeFull">关闭</button>
+        </div>
+      </div>
+      <div class="content">
+        <img src="assets/brochure.jpg" alt="葫芦福地 宣传手册（大图）" />
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const modal = document.getElementById('modal');
+    const openFull = document.getElementById('openFull');
+    const closeFull = document.getElementById('closeFull');
+    const thumb = document.getElementById('thumb');
+
+    function openModal(){
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden','false');
+      document.body.style.overflow='hidden';
+    }
+    function closeModal(){
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden','true');
+      document.body.style.overflow='';
+    }
+
+    openFull.addEventListener('click', openModal);
+    thumb.addEventListener('click', openModal);
+    closeFull.addEventListener('click', closeModal);
+
+    modal.addEventListener('click', (e)=>{
+      if(e.target === modal) closeModal();
+    });
+
+    window.addEventListener('keydown', (e)=>{
+      if(e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+    });
+  </script>
+</body>
+</html>
